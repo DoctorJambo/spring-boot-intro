@@ -24,11 +24,6 @@ public class UserServiceImpl implements UserService {
         }
 
         User user = userMapper.toUser(userRequestDto);
-        user.setEmail(userRequestDto.getEmail());
-        user.setFirstName(userRequestDto.getFirstName());
-        user.setLastName(userRequestDto.getLastName());
-        user.setPassword(userRequestDto.getPassword());
-        user.setShippingAddress(userRequestDto.getShippingAddress());
         User savedUser = userRepository.save(user);
         return userMapper.toUserDto(savedUser);
     }

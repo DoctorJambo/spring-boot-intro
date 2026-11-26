@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: set-admin-role
+      author: vlad
+      changes:
+        - insert:
+            tableName: users_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: (SELECT id FROM users WHERE email = 'maksym.bondar@example.com')
+              - column:
+                  name: role_id
+                  valueComputed: (SELECT id FROM roles WHERE name = 'ADMIN')

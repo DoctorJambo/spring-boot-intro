@@ -9,6 +9,7 @@ import org.example.springbootintro.dto.user.UserRegistrationRequestDto;
 import org.example.springbootintro.dto.user.UserResponseDto;
 import org.example.springbootintro.exception.RegistrationException;
 import org.example.springbootintro.service.UserService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;

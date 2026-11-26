@@ -1,21 +1,31 @@
 package org.example.springbootintro.service;
 
+import java.util.HashSet;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.example.springbootintro.dto.user.UserRegistrationRequestDto;
 import org.example.springbootintro.dto.user.UserResponseDto;
+import org.example.springbootintro.exception.EntityNotFoundException;
 import org.example.springbootintro.exception.RegistrationException;
 import org.example.springbootintro.mapper.UserMapper;
+import org.example.springbootintro.model.Role;
 import org.example.springbootintro.model.User;
+import org.example.springbootintro.repository.mainrepository.RoleRepository;
 import org.example.springbootintro.repository.mainrepository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
+    @Transactional
     public UserResponseDto register(UserRegistrationRequestDto userRequestDto)
             throws RegistrationException {
         if (userRepository.existsByEmail(userRequestDto.getEmail())) {
@@ -24,6 +34,12 @@ public class UserServiceImpl implements UserService {
         }
 
         User user = userMapper.toUser(userRequestDto);
+        user.setPassword(passwordEncoder.encode(userRequestDto.getPassword()));
+
+        Role userRole = roleRepository.findByName(Role.RoleName.USER)
+                .orElseThrow(() -> new EntityNotFoundException("Role USER not found"));
+        user.setRoles(new HashSet<>(Set.of(userRole)));
+
         User savedUser = userRepository.save(user);
         return userMapper.toUserDto(savedUser);
     }

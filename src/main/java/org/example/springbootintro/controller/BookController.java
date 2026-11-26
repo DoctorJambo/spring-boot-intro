@@ -14,6 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,7 @@ public class BookController {
     @Operation(summary = "get all books", description = "get all entities from data base")
     @ApiResponse(responseCode = "200", description = "Books found")
     @ApiResponse(responseCode = "404", description = "Books not found")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     @GetMapping
     public Page<BookDto> getAll(@RequestParam int page, @RequestParam int size) {
         Pageable pageable = PageRequest.of(
@@ -45,15 +47,14 @@ public class BookController {
                         Sort.Order.desc("title")
                 )
         );
-
         return bookService.findAll(pageable);
     }
 
     @Operation(summary = "get book by id", description = "retrieves entity by its id")
     @ApiResponse(responseCode = "200", description = "Book found by id")
     @ApiResponse(responseCode = "404", description = "Book not found")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     @GetMapping("/{id}")
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
     public BookDto getBookById(@PathVariable Long id) {
         return bookService.findById(id);
     }
@@ -61,6 +62,7 @@ public class BookController {
     @Operation(summary = "create book", description = "create and add new entity to DB")
     @ApiResponse(responseCode = "201", description = "Book created")
     @ApiResponse(responseCode = "400", description = "wrong request params")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public BookDto createBook(@RequestBody @Valid CreateBookRequestDto bookDto) {
         return bookService.save(bookDto);
@@ -69,6 +71,7 @@ public class BookController {
     @Operation(summary = "update by id", description = "update all info about entity")
     @ApiResponse(responseCode = "200", description = "Book updated by id")
     @ApiResponse(responseCode = "400", description = "wrong request params")
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public BookDto updateBookById(
             @RequestBody @Valid CreateBookRequestDto bookDto,
@@ -79,6 +82,7 @@ public class BookController {
 
     @Operation(summary = "delete by id", description = "mark entity like is_deleted")
     @ApiResponse(responseCode = "204", description = "Book deleted")
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteBookById(@PathVariable Long id) {
@@ -88,6 +92,7 @@ public class BookController {
     @Operation(summary = "search book", description = "get list of entities by params")
     @ApiResponse(responseCode = "200", description = "Books found")
     @ApiResponse(responseCode = "400", description = "wrong request params")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     @GetMapping("/search")
     public Page<BookDto> search(
             @RequestBody BookSearchParametersDto searchParameters,

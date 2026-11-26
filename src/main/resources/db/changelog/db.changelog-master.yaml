@@ -8,4 +8,6 @@ databaseChangeLog:
   - include:
       file: db/changelog/changes/04-create-users-roles-table.yaml
   - include:
+      file: db/changelog/changes/04-1-insert-admin-user.yaml
+  - include:
       file: db/changelog/changes/05-set-admin-role.yaml

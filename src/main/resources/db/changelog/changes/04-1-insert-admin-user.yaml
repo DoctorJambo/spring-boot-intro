@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-admin-user
+      author: vlad
+      preConditions:
+        - onFail: MARK_RAN
+        - sqlCheck:
+            expectedResult: 0
+            sql: SELECT COUNT(*) FROM users WHERE email = 'maksym.bondar@example.com'
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: email
+                  value: maksym.bondar@example.com
+              - column:
+                  name: password
+                  value: $2a$10$kj06uIYK.ZXl1LELEtCcsuo0maFekTjoEo7OPVnjnqH6AjOAQy8se
+              - column:
+                  name: first_name
+                  value: Maksym
+              - column:
+                  name: last_name
+                  value: Bondar

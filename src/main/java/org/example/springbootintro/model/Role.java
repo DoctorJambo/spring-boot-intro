@@ -14,7 +14,7 @@ import org.springframework.security.core.GrantedAuthority;
 
 @Getter
 @Setter
-@Table(name="roles")
+@Table(name = "roles")
 @Entity
 public class Role implements GrantedAuthority {
     @Id

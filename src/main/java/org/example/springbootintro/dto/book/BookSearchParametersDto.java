@@ -1,5 +1,5 @@
 package org.example.springbootintro.dto.book;
 
-public record BookSearchParametersDto(String titlePart, String author, String isbn) {
+public record BookSearchParametersDto(String titlePart, String authorPart, String isbnPart) {
 
 }

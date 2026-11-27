@@ -1,7 +1,8 @@
 package org.example.springbootintro.repository.specificationprovider;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.data.jpa.domain.Specification;
 
 public interface SpecificationProvider<T> {
-    Specification<T> getSpecification(String param);
+    @Nullable Specification<T> getSpecification(String param);
 }

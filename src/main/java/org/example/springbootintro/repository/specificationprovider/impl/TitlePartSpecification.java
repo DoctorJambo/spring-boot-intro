@@ -17,13 +17,17 @@ public class TitlePartSpecification implements SpecificationProvider<Book> {
 
     @Override
     public Specification<Book> getSpecification(String param) {
+
+        if (param == null || param.isBlank()) {
+            return null;
+        }
+
         return new Specification<Book>() {
             @Override
             public @Nullable Predicate toPredicate(
                     @NonNull Root<Book> root,
                     @NonNull CriteriaQuery<?> query,
                     @NonNull CriteriaBuilder cb) {
-
                 return cb.like(root.get(TITLE), "%" + param + "%");
             }
         };

@@ -96,7 +96,8 @@ public class BookController {
     @GetMapping("/search")
     public Page<BookDto> search(
             @RequestBody BookSearchParametersDto searchParameters,
-            Pageable pageable) {
+            Pageable pageable
+    ) {
         return bookService.search(searchParameters, pageable);
     }
 }

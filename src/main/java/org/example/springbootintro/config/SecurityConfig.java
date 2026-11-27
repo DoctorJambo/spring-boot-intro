@@ -27,8 +27,7 @@ public class SecurityConfig {
         return http
                 .cors(c -> c.disable())
                 .csrf(c -> c.disable())
-                .authorizeHttpRequests(
-                        auth -> auth
+                .authorizeHttpRequests(auth -> auth
                                 .requestMatchers("/auth/**", "/error", "/swagger-ui/**",
                                         "/v3/api-docs/**")
                                 .permitAll()

@@ -37,7 +37,9 @@ public class UserServiceImpl implements UserService {
         user.setPassword(passwordEncoder.encode(userRequestDto.getPassword()));
 
         Role userRole = roleRepository.findByName(Role.RoleName.USER)
-                .orElseThrow(() -> new EntityNotFoundException("Role USER not found"));
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Role " + Role.RoleName.USER + " not found")
+                );
         user.setRoles(new HashSet<>(Set.of(userRole)));
 
         User savedUser = userRepository.save(user);

@@ -4,7 +4,7 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import java.util.Objects;
 import org.example.springbootintro.annotations.FieldMatch;
-import org.example.springbootintro.dto.user.UserRegistrationRequestDto;
+import org.example.springbootintro.dto.user.registration.UserRegistrationRequestDto;
 
 public class RepeatPasswordValidator implements
         ConstraintValidator<FieldMatch, UserRegistrationRequestDto> {

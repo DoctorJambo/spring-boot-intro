@@ -1,4 +1,4 @@
-package org.example.springbootintro.dto.user;
+package org.example.springbootintro.dto.user.registration;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;

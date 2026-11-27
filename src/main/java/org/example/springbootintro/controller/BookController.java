@@ -39,14 +39,8 @@ public class BookController {
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     @GetMapping
     public Page<BookDto> getAll(@RequestParam int page, @RequestParam int size) {
-        Pageable pageable = PageRequest.of(
-                page,
-                size,
-                Sort.by(
-                        Sort.Order.asc("author"),
-                        Sort.Order.desc("title")
-                )
-        );
+        Pageable pageable = PageRequest.of(page, size,
+                Sort.by(Sort.Order.asc("author"), Sort.Order.desc("title")));
         return bookService.findAll(pageable);
     }
 

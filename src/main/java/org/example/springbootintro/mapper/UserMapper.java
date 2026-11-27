@@ -1,8 +1,8 @@
 package org.example.springbootintro.mapper;
 
 import org.example.springbootintro.config.MapperConfig;
-import org.example.springbootintro.dto.user.UserRegistrationRequestDto;
-import org.example.springbootintro.dto.user.UserResponseDto;
+import org.example.springbootintro.dto.user.registration.UserRegistrationRequestDto;
+import org.example.springbootintro.dto.user.registration.UserResponseDto;
 import org.example.springbootintro.model.User;
 import org.mapstruct.Mapper;
 

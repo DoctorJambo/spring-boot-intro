@@ -1,4 +1,4 @@
-package org.example.springbootintro.dto.user;
+package org.example.springbootintro.dto.user.registration;
 
 import lombok.Getter;
 import lombok.Setter;

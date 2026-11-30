@@ -1,4 +1,4 @@
-package org.example.springbootintro.repository.mainrepository;
+package org.example.springbootintro.repository;
 
 import java.util.Optional;
 import org.example.springbootintro.model.Role;

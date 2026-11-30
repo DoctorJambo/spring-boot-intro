@@ -1,4 +1,4 @@
-package org.example.springbootintro.repository.specificationprovider;
+package org.example.springbootintro.repository.specification.specificationprovider;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.jpa.domain.Specification;

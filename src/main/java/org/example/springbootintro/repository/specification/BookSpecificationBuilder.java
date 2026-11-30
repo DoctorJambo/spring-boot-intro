@@ -1,4 +1,4 @@
-package org.example.springbootintro.repository;
+package org.example.springbootintro.repository.specification;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,9 +6,9 @@ import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.example.springbootintro.dto.book.BookSearchParametersDto;
 import org.example.springbootintro.model.Book;
-import org.example.springbootintro.repository.specificationprovider.impl.AuthorPartSpecification;
-import org.example.springbootintro.repository.specificationprovider.impl.IsbnPartSpecification;
-import org.example.springbootintro.repository.specificationprovider.impl.TitlePartSpecification;
+import org.example.springbootintro.repository.specification.specificationprovider.impl.AuthorPartSpecification;
+import org.example.springbootintro.repository.specification.specificationprovider.impl.IsbnPartSpecification;
+import org.example.springbootintro.repository.specification.specificationprovider.impl.TitlePartSpecification;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 

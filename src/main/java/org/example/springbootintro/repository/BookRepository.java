@@ -1,4 +1,4 @@
-package org.example.springbootintro.repository.mainrepository;
+package org.example.springbootintro.repository;
 
 import org.example.springbootintro.model.Book;
 import org.springframework.data.jpa.repository.JpaRepository;

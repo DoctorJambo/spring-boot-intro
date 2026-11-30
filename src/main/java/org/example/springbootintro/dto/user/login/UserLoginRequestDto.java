@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 
 public record UserLoginRequestDto(
-        @NotEmpty
+        @NotBlank
         String email,
         @Size(min = 8, max = 20)
 

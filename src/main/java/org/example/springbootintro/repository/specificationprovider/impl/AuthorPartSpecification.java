@@ -11,19 +11,23 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AuthorSpecification implements SpecificationProvider<Book> {
+public class AuthorPartSpecification implements SpecificationProvider<Book> {
     private static final String AUTHOR = "author";
 
     @Override
     public Specification<Book> getSpecification(String param) {
+
+        if (param == null || param.isBlank()) {
+            return null;
+        }
+
         return new Specification<Book>() {
             @Override
             public Predicate toPredicate(
                     @NonNull Root<Book> root,
                     @NonNull CriteriaQuery<?> query,
                     @NonNull CriteriaBuilder cb) {
-
-                return cb.equal(root.get(AUTHOR), param);
+                return cb.like(root.get(AUTHOR), "%" + param + "%");
             }
         };
     }

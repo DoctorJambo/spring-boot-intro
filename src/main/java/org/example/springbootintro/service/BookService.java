@@ -18,4 +18,7 @@ public interface BookService {
     void deleteById(Long id);
 
     Page<BookDto> search(BookSearchParametersDto params, Pageable pageable);
+
+    Page<BookDto> getBooksByCategoryId(Long id, Pageable pageable);
 }
+

@@ -59,4 +59,9 @@ public class BookServiceImpl implements BookService {
         Specification<Book> spec = bookSpecificationBuilder.build(params);
         return bookRepository.findAll(spec, pageable).map(bookMapper::toDto);
     }
+
+    @Override
+    public Page<BookDto> getBooksByCategoryId(Long id, Pageable pageable) {
+        return bookRepository.findAllByCategoryId(id, pageable).map(e -> bookMapper.toDto(e));
+    }
 }

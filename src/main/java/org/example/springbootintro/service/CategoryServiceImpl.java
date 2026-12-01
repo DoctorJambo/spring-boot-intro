@@ -17,32 +17,31 @@ public class CategoryServiceImpl implements CategoryService {
     private final CategoryMapper categoryMapper;
 
     @Override
-    public CategoryDto save(CategoryDto categoryDto) {
-        Category category = categoryMapper.toModel(categoryDto);
-        Category savedCategory = categoryRepository.save(category);
-        return categoryMapper.toDto(savedCategory);
+    public Page<CategoryDto> findAll(Pageable pageable) {
+        return categoryRepository.findAll(pageable).map(categoryMapper::toDto);
     }
 
     @Override
-    public Page<CategoryDto> getAll(Pageable pageable) {
-        return categoryRepository.findAll(pageable).map(e -> categoryMapper.toDto(e));
-    }
-
-    @Override
-    public CategoryDto findById(Long id) {
+    public CategoryDto getById(Long id) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("can't find group by id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Can't find category by id: " + id));
         return categoryMapper.toDto(category);
     }
 
     @Override
-    public CategoryDto updateById(Long id, CategoryDto categoryDto) {
-        Category categoryById = categoryRepository.findById(id)
+    public CategoryDto save(CategoryDto categoryDto) {
+        Category category = categoryMapper.toEntity(categoryDto);
+        return categoryMapper.toDto(categoryRepository.save(category));
+    }
+
+    @Override
+    public CategoryDto update(Long id, CategoryDto categoryDto) {
+        Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "can't find category by id: " + id));
-        categoryMapper.updateCategory(categoryDto, categoryById);
-        categoryRepository.save(categoryById);
-        return categoryMapper.toDto(categoryById);
+                        "Can't find category by id: " + id));
+        categoryMapper.updateCategory(categoryDto, category);
+        return categoryMapper.toDto(categoryRepository.save(category));
     }
 
     @Override

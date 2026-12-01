@@ -2,13 +2,14 @@ package org.example.springbootintro.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.springbootintro.dto.book.BookDto;
+import org.example.springbootintro.dto.book.BookDtoWithoutCategoryIds;
 import org.example.springbootintro.dto.book.BookSearchParametersDto;
 import org.example.springbootintro.dto.book.CreateBookRequestDto;
 import org.example.springbootintro.exception.EntityNotFoundException;
 import org.example.springbootintro.mapper.BookMapper;
 import org.example.springbootintro.model.Book;
-import org.example.springbootintro.repository.specification.BookSpecificationBuilder;
 import org.example.springbootintro.repository.BookRepository;
+import org.example.springbootintro.repository.specification.BookSpecificationBuilder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -23,7 +24,7 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookDto save(CreateBookRequestDto requestDto) {
-        Book book = bookMapper.toBook(requestDto);
+        Book book = bookMapper.toEntity(requestDto);
         Book savedBook = bookRepository.save(book);
         return bookMapper.toDto(savedBook);
     }
@@ -34,7 +35,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-        public BookDto findById(Long id) {
+    public BookDto findById(Long id) {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("can't find book by id: " + id));
         return bookMapper.toDto(book);
@@ -61,7 +62,8 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public Page<BookDto> getBooksByCategoryId(Long id, Pageable pageable) {
-        return bookRepository.findAllByCategoryId(id, pageable).map(e -> bookMapper.toDto(e));
+    public Page<BookDtoWithoutCategoryIds> getBooksByCategoryId(Long id, Pageable pageable) {
+        return bookRepository.findAllByCategoryId(id, pageable)
+                .map(bookMapper::toDtoWithoutCategories);
     }
 }

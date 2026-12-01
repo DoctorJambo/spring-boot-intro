@@ -1,18 +1,17 @@
 package org.example.springbootintro.service;
 
-import jakarta.validation.Valid;
 import org.example.springbootintro.dto.category.CategoryDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface CategoryService {
-    CategoryDto save(@Valid CategoryDto categoryDto);
+    Page<CategoryDto> findAll(Pageable pageable);
 
-    Page<CategoryDto> getAll(Pageable pageable);
+    CategoryDto getById(Long id);
 
-    CategoryDto findById(Long id);
+    CategoryDto save(CategoryDto categoryDto);
 
-    CategoryDto updateById(Long id, @Valid CategoryDto categoryDto);
+    CategoryDto update(Long id, CategoryDto categoryDto);
 
     void deleteById(Long id);
 }

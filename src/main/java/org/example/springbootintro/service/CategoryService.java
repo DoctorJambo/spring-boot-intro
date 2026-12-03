@@ -1,6 +1,7 @@
 package org.example.springbootintro.service;
 
 import org.example.springbootintro.dto.category.CategoryDto;
+import org.example.springbootintro.dto.category.CreateCategoryDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -9,9 +10,9 @@ public interface CategoryService {
 
     CategoryDto getById(Long id);
 
-    CategoryDto save(CategoryDto categoryDto);
+    CategoryDto save(CreateCategoryDto createCategoryDto);
 
-    CategoryDto update(Long id, CategoryDto categoryDto);
+    CategoryDto update(Long id, CreateCategoryDto createCategoryDto);
 
     void deleteById(Long id);
 }

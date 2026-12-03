@@ -2,6 +2,7 @@ package org.example.springbootintro.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.springbootintro.dto.category.CategoryDto;
+import org.example.springbootintro.dto.category.CreateCategoryDto;
 import org.example.springbootintro.exception.EntityNotFoundException;
 import org.example.springbootintro.mapper.CategoryMapper;
 import org.example.springbootintro.model.Category;
@@ -9,7 +10,9 @@ import org.example.springbootintro.repository.CategoryRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
@@ -30,17 +33,17 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryDto save(CategoryDto categoryDto) {
-        Category category = categoryMapper.toEntity(categoryDto);
+    public CategoryDto save(CreateCategoryDto createCategoryDto) {
+        Category category = categoryMapper.toEntity(createCategoryDto);
         return categoryMapper.toDto(categoryRepository.save(category));
     }
 
     @Override
-    public CategoryDto update(Long id, CategoryDto categoryDto) {
+    public CategoryDto update(Long id, CreateCategoryDto createCategoryDto) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Can't find category by id: " + id));
-        categoryMapper.updateCategory(categoryDto, category);
+        categoryMapper.updateCategory(createCategoryDto, category);
         return categoryMapper.toDto(categoryRepository.save(category));
     }
 

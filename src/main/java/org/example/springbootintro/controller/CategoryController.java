@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.springbootintro.dto.book.BookDtoWithoutCategoryIds;
 import org.example.springbootintro.dto.category.CategoryDto;
+import org.example.springbootintro.dto.category.CreateCategoryDto;
 import org.example.springbootintro.service.BookService;
 import org.example.springbootintro.service.CategoryService;
 import org.springframework.data.domain.Page;
@@ -39,8 +40,8 @@ public class CategoryController {
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CategoryDto createCategory(@RequestBody @Valid CategoryDto categoryDto) {
-        return categoryService.save(categoryDto);
+    public CategoryDto createCategory(@RequestBody @Valid CreateCategoryDto createCategoryDto) {
+        return categoryService.save(createCategoryDto);
     }
 
     @Operation(summary = "Get all categories",
@@ -72,9 +73,9 @@ public class CategoryController {
     @PutMapping("/{id}")
     public CategoryDto updateCategory(
             @PathVariable Long id,
-            @RequestBody @Valid CategoryDto categoryDto
+            @RequestBody @Valid CreateCategoryDto createCategoryDto
     ) {
-        return categoryService.update(id, categoryDto);
+        return categoryService.update(id, createCategoryDto);
     }
 
     @Operation(summary = "Delete category", description = "Soft-delete a category by its id")

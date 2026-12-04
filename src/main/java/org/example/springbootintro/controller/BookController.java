@@ -22,7 +22,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -38,10 +37,10 @@ public class BookController {
     @ApiResponse(responseCode = "404", description = "Books not found")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     @GetMapping
-    public Page<BookDto> getAll(@RequestParam int page, @RequestParam int size) {
-        Pageable pageable = PageRequest.of(page, size,
+    public Page<BookDto> getAll(Pageable pageable) {
+        Pageable sortedPageable = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(),
                 Sort.by(Sort.Order.asc("author"), Sort.Order.desc("title")));
-        return bookService.findAll(pageable);
+        return bookService.findAll(sortedPageable);
     }
 
     @Operation(summary = "get book by id", description = "retrieves entity by its id")

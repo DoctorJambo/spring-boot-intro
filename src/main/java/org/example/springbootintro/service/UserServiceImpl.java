@@ -10,12 +10,13 @@ import org.example.springbootintro.exception.RegistrationException;
 import org.example.springbootintro.mapper.UserMapper;
 import org.example.springbootintro.model.Role;
 import org.example.springbootintro.model.User;
-import org.example.springbootintro.repository.mainrepository.RoleRepository;
-import org.example.springbootintro.repository.mainrepository.UserRepository;
+import org.example.springbootintro.repository.RoleRepository;
+import org.example.springbootintro.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+@Transactional
 @RequiredArgsConstructor
 @Service
 public class UserServiceImpl implements UserService {
@@ -25,7 +26,6 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
 
     @Override
-    @Transactional
     public UserResponseDto register(UserRegistrationRequestDto userRequestDto)
             throws RegistrationException {
         if (userRepository.existsByEmail(userRequestDto.getEmail())) {

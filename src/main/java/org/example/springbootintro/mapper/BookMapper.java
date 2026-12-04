@@ -1,19 +1,51 @@
 package org.example.springbootintro.mapper;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.example.springbootintro.config.MapperConfig;
 import org.example.springbootintro.dto.book.BookDto;
+import org.example.springbootintro.dto.book.BookDtoWithoutCategoryIds;
 import org.example.springbootintro.dto.book.CreateBookRequestDto;
 import org.example.springbootintro.model.Book;
+import org.example.springbootintro.model.Category;
+import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(config = MapperConfig.class)
 public interface BookMapper {
+
+    @Mapping(target = "categoryIds", ignore = true)
     BookDto toDto(Book book);
 
-    Book toBook(CreateBookRequestDto bookRequestDto);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "categories", ignore = true)
+    Book toEntity(CreateBookRequestDto bookDto);
 
     @Mapping(target = "id", ignore = true)
-    void updateBook(CreateBookRequestDto dto, @MappingTarget Book book);
+    @Mapping(target = "categories", ignore = true)
+    void updateBook(CreateBookRequestDto bookDto, @MappingTarget Book book);
+
+    BookDtoWithoutCategoryIds toDtoWithoutCategories(Book book);
+
+    @AfterMapping
+    default void setCategoryIds(@MappingTarget BookDto bookDto, Book book) {
+        bookDto.setCategoryIds(book.getCategories().stream()
+                .map(Category::getId)
+                .toList());
+    }
+
+    @AfterMapping
+    default void setCategories(@MappingTarget Book book, CreateBookRequestDto bookDto) {
+        if (bookDto.getCategoryIds() == null) {
+            book.setCategories(new HashSet<>());
+            return;
+        }
+        Set<Category> categories = bookDto.getCategoryIds().stream()
+                .map(Category::new)
+                .collect(Collectors.toSet());
+        book.setCategories(categories);
+    }
 }

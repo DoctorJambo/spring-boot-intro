@@ -11,3 +11,7 @@ databaseChangeLog:
       file: db/changelog/changes/04-1-insert-admin-user.yaml
   - include:
       file: db/changelog/changes/05-set-admin-role.yaml
+  - include:
+      file: db/changelog/changes/06-create-categories-table.yaml
+  - include:
+      file: db/changelog/changes/07-create-books-categories-table.yaml

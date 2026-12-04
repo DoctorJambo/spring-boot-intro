@@ -1,11 +1,11 @@
-package org.example.springbootintro.repository.specificationprovider.impl;
+package org.example.springbootintro.repository.specification.specificationprovider.impl;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.example.springbootintro.model.Book;
-import org.example.springbootintro.repository.specificationprovider.SpecificationProvider;
+import org.example.springbootintro.repository.specification.specificationprovider.SpecificationProvider;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.jpa.domain.Specification;

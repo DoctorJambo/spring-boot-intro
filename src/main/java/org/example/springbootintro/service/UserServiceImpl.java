@@ -9,10 +9,8 @@ import org.example.springbootintro.exception.EntityNotFoundException;
 import org.example.springbootintro.exception.RegistrationException;
 import org.example.springbootintro.mapper.UserMapper;
 import org.example.springbootintro.model.Role;
-import org.example.springbootintro.model.ShoppingCart;
 import org.example.springbootintro.model.User;
 import org.example.springbootintro.repository.RoleRepository;
-import org.example.springbootintro.repository.ShoppingCartRepository;
 import org.example.springbootintro.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
-    private final ShoppingCartRepository shoppingCartRepository;
+    private final ShoppingCartService shoppingCartService;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
@@ -46,10 +44,7 @@ public class UserServiceImpl implements UserService {
 
         User savedUser = userRepository.save(user);
 
-        ShoppingCart shoppingCart = new ShoppingCart();
-        shoppingCart.setUser(savedUser);
-
-        shoppingCartRepository.save(shoppingCart);
+        shoppingCartService.addUserToCart(savedUser);
 
         return userMapper.toUserDto(savedUser);
     }

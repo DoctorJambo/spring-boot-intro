@@ -56,6 +56,7 @@ public class BookController {
     @ApiResponse(responseCode = "201", description = "Book created")
     @ApiResponse(responseCode = "400", description = "wrong request params")
     @PreAuthorize("hasRole('ADMIN')")
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public BookDto createBook(@RequestBody @Valid CreateBookRequestDto bookDto) {
         return bookService.save(bookDto);

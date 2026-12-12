@@ -35,7 +35,8 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public CategoryDto save(CreateCategoryDto createCategoryDto) {
         Category category = categoryMapper.toEntity(createCategoryDto);
-        return categoryMapper.toDto(categoryRepository.save(category));
+        Category savedCategory = categoryRepository.save(category);
+        return categoryMapper.toDto(savedCategory);
     }
 
     @Override
@@ -44,7 +45,8 @@ public class CategoryServiceImpl implements CategoryService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Can't find category by id: " + id));
         categoryMapper.updateCategory(createCategoryDto, category);
-        return categoryMapper.toDto(categoryRepository.save(category));
+        categoryRepository.save(category);
+        return categoryMapper.toDto(category);
     }
 
     @Override

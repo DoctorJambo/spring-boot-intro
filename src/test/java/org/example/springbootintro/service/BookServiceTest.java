@@ -193,7 +193,8 @@ public class BookServiceTest {
         when(bookRepository.findAllByCategoryId(categoryId, pageable)).thenReturn(bookPage);
         when(bookMapper.toDtoWithoutCategories(book)).thenReturn(bookDtoWithoutCategoryIds);
 
-        Page<BookDtoWithoutCategoryIds> actual = bookService.getBooksByCategoryId(categoryId, pageable);
+        Page<BookDtoWithoutCategoryIds> actual = bookService
+                .getBooksByCategoryId(categoryId, pageable);
 
         assertEquals(1, actual.getTotalElements());
         assertEquals(List.of(bookDtoWithoutCategoryIds), actual.getContent());

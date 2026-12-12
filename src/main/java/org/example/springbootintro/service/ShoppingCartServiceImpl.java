@@ -83,7 +83,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Can't find cart item by id: " + cartItemId));
 
-        Integer newQuantity = requestDto.getQuantity();
+        int newQuantity = requestDto.getQuantity();
         cartItem.setQuantity(newQuantity);
         cartItemRepository.save(cartItem);
 

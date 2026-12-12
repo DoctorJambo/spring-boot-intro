@@ -1,6 +1,7 @@
 package org.example.springbootintro.mapper;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.example.springbootintro.config.MapperConfig;
@@ -33,9 +34,10 @@ public interface BookMapper {
 
     @AfterMapping
     default void setCategoryIds(@MappingTarget BookDto bookDto, Book book) {
-        bookDto.setCategoryIds(book.getCategories().stream()
-                .map(Category::getId)
-                .toList());
+        List<Long> categoryList = book.getCategories().stream()
+                .map(category -> category.getId())
+                .toList();
+        bookDto.setCategoryIds(categoryList);
     }
 
     @AfterMapping
@@ -45,7 +47,7 @@ public interface BookMapper {
             return;
         }
         Set<Category> categories = bookDto.getCategoryIds().stream()
-                .map(Category::new)
+                .map(categoryId -> new Category(categoryId))
                 .collect(Collectors.toSet());
         book.setCategories(categories);
     }

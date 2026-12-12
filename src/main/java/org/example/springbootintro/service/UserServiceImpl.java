@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final ShoppingCartService shoppingCartService;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
@@ -38,11 +39,13 @@ public class UserServiceImpl implements UserService {
 
         Role userRole = roleRepository.findByName(Role.RoleName.USER)
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "Role " + Role.RoleName.USER + " not found")
-                );
+                        "Role " + Role.RoleName.USER + " not found"));
         user.setRoles(new HashSet<>(Set.of(userRole)));
 
         User savedUser = userRepository.save(user);
+
+        shoppingCartService.addUserToCart(savedUser);
+
         return userMapper.toUserDto(savedUser);
     }
 }

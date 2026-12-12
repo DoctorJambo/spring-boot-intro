@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: change-books-price-precision
+      author: vlad
+      changes:
+        - modifyDataType:
+            tableName: books
+            columnName: price
+            newDataType: DECIMAL(10,2)
+
+        - addNotNullConstraint:
+            tableName: books
+            columnName: price
+            columnDataType: DECIMAL(10,2)

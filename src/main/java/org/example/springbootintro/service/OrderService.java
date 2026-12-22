@@ -13,5 +13,5 @@ public interface OrderService {
 
     Page<OrderItemResponseDto> getOrderItems(Pageable pageable, Long orderId);
 
-    OrderItemResponseDto getItemDetails(Long id, Long OrderId);
+    OrderItemResponseDto getItemDetails(Long id, Long orderId);
 }

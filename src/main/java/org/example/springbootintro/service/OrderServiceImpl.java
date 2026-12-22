@@ -1,5 +1,9 @@
 package org.example.springbootintro.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.example.springbootintro.dto.order.CreateOrderRequestDto;
 import org.example.springbootintro.dto.order.OrderItemResponseDto;
@@ -22,10 +26,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
 @RequiredArgsConstructor
 @Transactional
@@ -63,7 +63,7 @@ public class OrderServiceImpl implements OrderService {
         Set<CartItem> cartItems = shoppingCart.getCartItems();
 
         BigDecimal totalSum = BigDecimal.ZERO;
-        Set <OrderItem> orderItems = new HashSet<>();
+        Set<OrderItem> orderItems = new HashSet<>();
 
         for (CartItem item : cartItems) {
             OrderItem orderItem = new OrderItem();

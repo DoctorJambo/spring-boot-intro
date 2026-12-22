@@ -32,7 +32,8 @@ public class OrderController {
 
     private final OrderService orderService;
 
-    @Operation(summary = "create order", description = "create a new order from the user's shopping cart")
+    @Operation(summary = "create order",
+            description = "create a new order from the user's shopping cart")
     @ApiResponse(responseCode = "201", description = "Order successfully created")
     @ApiResponse(responseCode = "400", description = "Invalid request or empty shopping cart")
     @ApiResponse(responseCode = "404", description = "Shopping cart not found")
@@ -51,7 +52,8 @@ public class OrderController {
         return orderService.findAll(pageable);
     }
 
-    @Operation(summary = "get order items", description = "retrieve items belonging to a specific order")
+    @Operation(summary = "get order items",
+            description = "retrieve items belonging to a specific order")
     @ApiResponse(responseCode = "200", description = "Order items successfully retrieved")
     @GetMapping("/{orderId}/items")
     public Page<OrderItemResponseDto> getItems(
@@ -60,7 +62,8 @@ public class OrderController {
         return orderService.getOrderItems(pageable, orderId);
     }
 
-    @Operation(summary = "get order item details", description = "retrieve details of a specific item in an order")
+    @Operation(summary = "get order item details",
+            description = "retrieve details of a specific item in an order")
     @ApiResponse(responseCode = "200", description = "Order item successfully retrieved")
     @ApiResponse(responseCode = "404", description = "Order item not found")
     @GetMapping("/{orderId}/items/{id}")

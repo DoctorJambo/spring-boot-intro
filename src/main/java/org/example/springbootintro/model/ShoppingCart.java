@@ -20,17 +20,17 @@ import org.hibernate.annotations.SQLRestriction;
 
 @Getter
 @Setter
-@Table(name = "shopping_carts")
-@SQLDelete(sql = "UPDATE shopping_carts SET is_deleted = true user_id=?")
+@SQLDelete(sql = "UPDATE shopping_carts SET is_deleted = true WHERE user_id=?")
 @SQLRestriction("is_deleted = false")
+@Table(name = "shopping_carts")
 @Entity
 public class ShoppingCart {
     @Id
     private Long id;
 
+    @MapsId
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    @MapsId
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     @OneToOne(fetch = FetchType.LAZY)
     private User user;

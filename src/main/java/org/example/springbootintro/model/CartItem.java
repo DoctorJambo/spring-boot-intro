@@ -19,8 +19,8 @@ import lombok.ToString;
 @Table(name = "cart_items")
 @Entity
 public class CartItem {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ToString.Exclude

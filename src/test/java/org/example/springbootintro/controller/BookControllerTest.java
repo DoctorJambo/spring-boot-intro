@@ -86,6 +86,9 @@ class BookControllerTest {
         BookDto actual = objectMapper
                 .readValue(result.getResponse().getContentAsString(), BookDto.class);
 
+        System.out.println("EXPECTED=" + objectMapper.writeValueAsString(expected));
+        System.out.println("ACTUAL=" + objectMapper.writeValueAsString(actual));
+
         assertNotNull(actual);
         assertNotNull(actual.getId());
         assertTrue(EqualsBuilder.reflectionEquals(expected, actual, "id"));

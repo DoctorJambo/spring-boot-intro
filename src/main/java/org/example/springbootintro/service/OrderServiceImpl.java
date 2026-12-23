@@ -40,21 +40,20 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public OrderResponseDto save(CreateOrderRequestDto createOrderRequestDto) {
-
-        Order order = orderMapper.toModel(createOrderRequestDto);
-
-        order.setOrderDate(LocalDateTime.now());
-        order.setStatus(Order.Status.PROCESSING);
-
         Long userId = getCurrentUserId();
+
         ShoppingCart shoppingCart = shoppingCartRepository.findByUserId(userId)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Can't find shopping cart for user with id: " + userId));
 
         if (shoppingCart.getCartItems().isEmpty()) {
-            throw new OrderProcessingException("Shopping cart is empty");
+            throw new OrderProcessingException("Shopping cart: "+ shoppingCart + " is empty");
         }
 
+        Order order = orderMapper.toModel(createOrderRequestDto);
+
+        order.setOrderDate(LocalDateTime.now());
+        order.setStatus(Order.Status.PROCESSING);
         order.setUser(shoppingCart.getUser());
         order.setTotal(BigDecimal.ZERO);
 

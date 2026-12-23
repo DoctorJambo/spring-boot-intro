@@ -47,7 +47,7 @@ public class OrderServiceImpl implements OrderService {
                         "Can't find shopping cart for user with id: " + userId));
 
         if (shoppingCart.getCartItems().isEmpty()) {
-            throw new OrderProcessingException("Shopping cart: "+ shoppingCart + " is empty");
+            throw new OrderProcessingException("Shopping cart: " + shoppingCart + " is empty");
         }
 
         Order order = orderMapper.toModel(createOrderRequestDto);
